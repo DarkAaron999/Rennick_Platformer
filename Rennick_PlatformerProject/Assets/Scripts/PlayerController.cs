@@ -371,8 +371,8 @@ public class PlayerController : MonoBehaviour
             //Debug.Log("Jump");
         }
 
-        //If the X key is pressed and dashTimeColddoen is less than or equal to zero
-        if (Input.GetKeyDown(KeyCode.X) && dashTimeColddown <= 0)
+        //If the X key is pressed and dashTimeColddoen is greater than or equal to zero
+        if (Input.GetKeyDown(KeyCode.X) && dashTimeColddown >= 0.3f)
         {
             //Sets isDashing to true
             isDashing = true;
@@ -405,11 +405,11 @@ public class PlayerController : MonoBehaviour
     private void MovementUpdate(Vector2 playerInput)
     {
         //Sets vector2 velocity variable to the players rididbody velocity 
-        Vector2 velocity = playerRB.velocity;
+        Vector2 velocity = playerRB.linearVelocity;
 
         //Debug.Log(velocity);
 
-        //If isWalkingLeft is ture
+        //If isWalkingLeft is true
         if (isWalkingLeft)
         {
             //Makes the player move left 
@@ -530,7 +530,7 @@ public class PlayerController : MonoBehaviour
                 //Set dashingTime to zero
                 dashingTime = 0f;
                 //Set dashTimeColddown to two
-                dashTimeColddown = 2f;
+                dashTimeColddown = 0f;
                 //Set isDashing to false
                 isDashing = false;
             }
@@ -540,7 +540,13 @@ public class PlayerController : MonoBehaviour
         if (!IsDashing())
         {
             //Counts down the dashTimeColddown
-            dashTimeColddown -= Time.fixedDeltaTime;
+            dashTimeColddown += Time.fixedDeltaTime;
+
+            if (dashTimeColddown >= 0.3f)
+            {
+                //Set dashTimeColddown to zero
+                dashTimeColddown = 0.3f;
+            }
         }
 
         //If velocity.x is Greater-than or equal dashingDistance
@@ -610,7 +616,7 @@ public class PlayerController : MonoBehaviour
         }
 
         //Set playerBR.velocity to velocity
-        playerRB.velocity = velocity;
+        playerRB.linearVelocity = velocity;
     }
 
     //CheckForGround method
@@ -722,7 +728,7 @@ public class PlayerController : MonoBehaviour
     public bool IsWalking()
     {
         //If the players velocity is not equal to zero
-        if (playerRB.velocity.x != 0f)
+        if (playerRB.linearVelocity.x != 0f)
         {
             //Set IsWalking to true
             return true;
